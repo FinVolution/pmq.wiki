@@ -1,7 +1,7 @@
 PMQ文档分为以下几个部分：
 
 # 设计
-* [PMQ设计](wiki/1.Radar%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)
+* [PMQ设计](/PMQ设计)
 
 # 部署文档
 * [快速部署](/QuickStart)

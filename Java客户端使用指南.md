@@ -1,3 +1,13 @@
+<!-- TOC -->
+
+- [一、客户端接入](#一客户端接入)
+    - [1.1 添加Maven依赖](#11-添加maven依赖)
+    - [1.2 发送端接入步骤](#12-发送端接入步骤)
+    - [1.3消息的post发送方式](#13消息的post发送方式)
+    - [1.4 消费端接入步骤](#14-消费端接入步骤)
+- [二、代理模式接入](#二代理模式接入)
+
+<!-- /TOC -->
 # 一、客户端接入
 ## 1.1 添加Maven依赖
 - 如果是spring boot项目，添加如下Maven依赖:
@@ -23,33 +33,36 @@
   PMQ的管理界面上方,可以查看客户端最新版本。
 
 ## 1.2 发送端接入步骤
-1. 添加配置（producer和consumer都需要在application.properties中添加如下配置，支持yml）
+- 添加配置（producer和consumer都需要在application.properties中添加如下配置，支持yml）
    ```xml
    //添加服务端broker的域名地址
    mq.broker.url=http://localhost:8080
    ```
-2. 为topic生成token（这一步为非必须步骤）
+- 为topic生成token（这一步为非必须步骤）
 
    为了防止topic乱发的情况，我们可以在“消息主题管理”页面为我们的topic生成token令牌，步骤如下所示：
 
-- 生成token 
-<img src="img/createToken.png"  alt="createToken" align=center />
-进入“消息主题管理”页面，在我们的topic：test1的最右侧，点击“生成token”按钮，然后在上图的token列就可以看到为test1生成的token。
+    (1)生成token 
 
-- 为topic：test1添加token配置
+  <img src="img/createToken.png"  alt="createToken" align=center />
+
+  进入“消息主题管理”页面，在我们的topic：test1的最右侧，点击“生成token”按钮，然后在上图的token列就可以看到为test1生成的token。
+
+  (2)为topic：test1添加token配置
 在application.properties中添加如下配置：
 
   ```xml
   test1-token="上一步生成的token"
   ```
-3. 发消息
+  
+- 发消息
   
    `````java
    import org.springframework.core.env.Environment;
    @Autowired
    private Environment env;
    MqClient.publish("test1", env.getProperty("test1-token", ""), new ProducerDataDto(""));	
-   `````
+  `````
    其中“test1”是我们发送消息的topic。
 
    env.getProperty("test1-token", "")用于读取我们为test1添加的token配置。
