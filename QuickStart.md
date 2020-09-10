@@ -51,6 +51,12 @@ SHOW VARIABLES WHERE Variable_name = 'version';
 |---------------|--------|
 | version       | 5.7.11 |
 
+pmq 需要访问字典表information_schema.tables，来获取表的自增信息，来计算待处理消息等信息。所以需要确保此表能及时更新。
+对于mysql 8以上版本推荐查看
+show variables like '%information_schema_stats%';
+set global information_schema_stats_expiry=10;
+设置字典表的更新时间。
+
 ## 1.3 maven
 
 需要安装maven3.0，可以去官网下载最新版本的[maven](http://maven.apache.org/download.cgi),
